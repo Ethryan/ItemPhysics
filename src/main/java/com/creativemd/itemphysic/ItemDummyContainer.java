@@ -37,7 +37,7 @@ public class ItemDummyContainer extends DummyModContainer {
         meta.modId = "itemphysic";
         meta.name = "ItemPhysic";
         meta.version = Tags.VERSION; // String.format("%d.%d.%d.%d", majorVersion, minorVersion, revisionVersion,
-                                // buildVersion);
+        // buildVersion);
         meta.credits = "CreativeMD";
         meta.authorList = Arrays.asList("CreativeMD");
         meta.description = "";

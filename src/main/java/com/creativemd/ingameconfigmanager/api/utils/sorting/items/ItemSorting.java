@@ -5,17 +5,17 @@ import net.minecraft.item.ItemStack;
 
 import com.creativemd.ingameconfigmanager.api.utils.sorting.SortingItem;
 
-public class ItemSorting extends SortingItem{
-	
-	public Item item;
-	
-	public ItemSorting(Item item) {
-		this.item = item;
-	}
-	
-	@Override
-	protected boolean isObject(ItemStack stack) {
-		return stack.getItem() == item;
-	}
+public class ItemSorting extends SortingItem {
+
+    public Item item;
+
+    public ItemSorting(Item item) {
+        this.item = item;
+    }
+
+    @Override
+    protected boolean isObject(ItemStack stack) {
+        return stack.getItem() == item;
+    }
 
 }

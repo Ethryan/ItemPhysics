@@ -11,62 +11,60 @@ import com.creativemd.creativecore.common.gui.controls.GuiTextfield;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class FloatSegment extends TitleSegment<Float>{
-	
-	public float min;
-	public float max;
-	
-	public FloatSegment(String id, String title, Float defaultValue) {
-		this(id, title, defaultValue, Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY);
-	}
-	
-	public FloatSegment(String id, String title, Float defaultValue, float min, float max) {
-		super(id, title, defaultValue);
-		this.min = min;
-		this.max = max;
-	}
+public class FloatSegment extends TitleSegment<Float> {
 
-	@Override
-	public ArrayList<ContainerControl> createContainerControls(
-			SubContainer gui, int x, int y, int maxWidth) {
-		ArrayList<ContainerControl> controls = new ArrayList<ContainerControl>();
-		
-		return controls;
-	}
+    public float min;
+    public float max;
 
-	@Override
-	@SideOnly(Side.CLIENT)
-	public ArrayList<GuiControl> createGuiControls(SubGui gui, int x, int y,
-			int maxWidth) {
-		ArrayList<GuiControl> controls = super.createGuiControls(gui, x, y, maxWidth);
-		controls.add(new GuiTextfield(getID(), "" + value, x+maxWidth-50, y, 40, 20).setFloatOnly());
-		return controls;
-	}
+    public FloatSegment(String id, String title, Float defaultValue) {
+        this(id, title, defaultValue, Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY);
+    }
 
-	@Override
-	public String createPacketInformation(boolean isServer) {
-		if(!isServer && guiControls != null && guiControls.size() == 2)
-		{
-			float valueBefore = value;
-			try{
-				value = Float.parseFloat(((GuiTextfield)guiControls.get(1)).text);
-			}catch(Exception e){
-				value = valueBefore;
-			}
-			value = Math.max(min, value);
-			value = Math.min(max, value);
-		}
-		return value.toString();
-	}
+    public FloatSegment(String id, String title, Float defaultValue, float min, float max) {
+        super(id, title, defaultValue);
+        this.min = min;
+        this.max = max;
+    }
 
-	@Override
-	public void receivePacketInformation(String input) {
-		value = Float.parseFloat(input);
-	}
+    @Override
+    public ArrayList<ContainerControl> createContainerControls(SubContainer gui, int x, int y, int maxWidth) {
+        ArrayList<ContainerControl> controls = new ArrayList<ContainerControl>();
 
-	@Override
-	public boolean contains(String search) {
-		return super.contains(search) || value.toString().contains(search);
-	}
-	
+        return controls;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public ArrayList<GuiControl> createGuiControls(SubGui gui, int x, int y, int maxWidth) {
+        ArrayList<GuiControl> controls = super.createGuiControls(gui, x, y, maxWidth);
+        controls.add(new GuiTextfield(getID(), "" + value, x + maxWidth - 50, y, 40, 20).setFloatOnly());
+        return controls;
+    }
+
+    @Override
+    public String createPacketInformation(boolean isServer) {
+        if (!isServer && guiControls != null && guiControls.size() == 2) {
+            float valueBefore = value;
+            try {
+                value = Float.parseFloat(((GuiTextfield) guiControls.get(1)).text);
+            } catch (Exception e) {
+                value = valueBefore;
+            }
+            value = Math.max(min, value);
+            value = Math.min(max, value);
+        }
+        return value.toString();
+    }
+
+    @Override
+    public void receivePacketInformation(String input) {
+        value = Float.parseFloat(input);
+    }
+
+    @Override
+    public boolean contains(String search) {
+        return super.contains(search) || value.toString()
+            .contains(search);
+    }
+
 }
