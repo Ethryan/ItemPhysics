@@ -1,0 +1,16 @@
+[
+{
+  "modid": "Item Physics",
+  "name": "itemphysic",
+  "description": "Item Physics mod.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["CreativeMD"],
+  "credits": "",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]
